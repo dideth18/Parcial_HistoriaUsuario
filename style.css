@@ -1,0 +1,252 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #fef7f0 0%, #f8e8f5 50%, #fdf2f8 100%);
+            min-height: 100vh;
+            color: #8b5a5a;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Efectos de fondo sutiles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(251, 207, 232, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(252, 231, 243, 0.3) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header con saludo principal */
+        .welcome-header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .main-greeting {
+            font-size: 3rem;
+            color: #d97b93;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(217, 123, 147, 0.1);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .sub-greeting {
+            font-size: 1.2rem;
+            color: #a67c7c;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .decorative-line {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #f8bbd9, #f4a2c1);
+            margin: 0 auto;
+            border-radius: 2px;
+            box-shadow: 0 2px 8px rgba(248, 187, 217, 0.3);
+        }
+
+        /* Tabla con información */
+        .info-section {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(217, 123, 147, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            animation: slideIn 1.2s ease-out;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #c7819f;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(199, 129, 159, 0.15);
+        }
+
+        .info-table th {
+            background: linear-gradient(135deg, #f8bbd9, #f4a2c1);
+            color: #8b5a5a;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .info-table td {
+            padding: 18px 20px;
+            background: rgba(254, 247, 240, 0.8);
+            border-bottom: 1px solid rgba(248, 187, 217, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .info-table tr:hover td {
+            background: rgba(252, 231, 243, 0.9);
+            transform: scale(1.01);
+        }
+
+        .info-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .category {
+            font-weight: 600;
+            color: #a67c7c;
+            width: 30%;
+        }
+
+        .details {
+            color: #8b5a5a;
+            width: 70%;
+        }
+
+        /* Tarjetas adicionales */
+        .cards-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 6px 25px rgba(217, 123, 147, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            transition: all 0.4s ease;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(217, 123, 147, 0.2);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: #c7819f;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .card-description {
+            color: #a67c7c;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #a67c7c;
+            font-size: 0.9rem;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-greeting {
+                font-size: 2.2rem;
+            }
+            
+            .info-section {
+                padding: 25px;
+            }
+            
+            .info-table th,
+            .info-table td {
+                padding: 15px;
+            }
+            
+            .category {
+                width: 40%;
+            }
+            
+            .details {
+                width: 60%;
+            }
+        }
